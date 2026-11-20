@@ -5,6 +5,29 @@
       "type": "gdbtarget",
       "request": "attach",
       "name": "Eclipse CDT GDB Adapter"
+    },
+    {
+  "name": "C++ Launch",
+  "type": "cppdbg",
+  "request": "launch",
+  "program": "${workspaceFolder}/a.out",
+  "args": ["arg1", "arg2"],
+  "environment": [{ "name": "config", "value": "Debug" }],
+  "cwd": "${workspaceFolder}"
+}
+
+    {
+      "name": "Framebuffer-Test (Host)",
+      "type": "${file}",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/host-tests/framebuffer_test",
+      "cwd": "${workspaceFolder}",
+      "gdb": "/usr/bin/gdb",
+      "runOpenOCD": false,
+      "initialBreakpoint": "",
+      "target": {
+        "connectCommands": ["start"]
+      }
     }
   ]
 }
