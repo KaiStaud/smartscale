@@ -6,8 +6,9 @@
  */
 #pragma once
 #include <cstdint>
-#include <framebuffer_config.hpp>
 #include <optional>
+
+#include "framebuffer_config.hpp"
 namespace smartscale {
 using Row = std::uint8_t[STRIDE];
 

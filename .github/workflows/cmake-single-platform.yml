@@ -21,6 +21,20 @@ jobs:
     - name: esp-idf build
       uses: espressif/esp-idf-ci-action@v1
       with:
-        esp_idf_version: v4.4
+        esp_idf_version: v6.1.1
         target: esp32s3
         path: '.'
+
+  host-tests:
+    name: Host unit tests
+    runs-on: ubuntu-24.04
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+    - name: Configure host tests
+      run: cmake -S tests/host -B build/host-tests -DCMAKE_BUILD_TYPE="$BUILD_TYPE"
+    - name: Build host tests
+      run: cmake --build build/host-tests --parallel
+    - name: Run host tests
+      run: ctest --test-dir build/host-tests --output-on-failure --no-tests=error

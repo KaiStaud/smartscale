@@ -13,10 +13,10 @@ enable_testing()
 
 add_executable(framebuffer_test
     framebuffer_test.cpp
-    ../../main/FramebufferView.cpp
-    ../../main/MutableFramebufferView.cpp
-
-    )
+    ../../main/framebuffer/FramebufferView.cpp
+    ../../main/framebuffer/MutableFramebufferView.cpp
+    ../../main/display_drivers/FakeDisplay.cpp
+)
 target_include_directories(framebuffer_test PRIVATE ../../main)
 target_compile_features(framebuffer_test PRIVATE cxx_std_20)
 

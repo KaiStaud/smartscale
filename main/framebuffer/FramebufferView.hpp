@@ -1,8 +1,9 @@
 #pragma once
 #include <cstdint>
-#include <framebuffer_config.hpp>
 #include <optional>
 #include <span>
+
+#include "framebuffer_config.hpp"
 /*
  * FramebufferView.hpp
  * Created on: 2026-11-20

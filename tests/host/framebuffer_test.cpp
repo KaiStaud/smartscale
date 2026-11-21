@@ -1,9 +1,9 @@
-#include "framebuffer.hpp"
+#include "framebuffer/framebuffer.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <cstdint>
 
-#include "framebuffer_config.hpp"
+#include "framebuffer/framebuffer_config.hpp"
 
 using smartscale::Framebuffer;
 using smartscale::FramebufferError;
@@ -62,4 +62,20 @@ TEST_CASE("Read-only rows store pixels MSB-first", "[framebuffer]") {
   const auto row = read_only_view.row(1);
   REQUIRE_FALSE(row.empty());
   CHECK(row[0] == std::uint8_t{0x83});
+}
+
+TEST("Present invalid frame before init", "[Displaydriver]") {
+  // TODO: Check display()==NotInitialized
+}
+
+TEST("Present valid frame before init", "[Displaydriver]") {
+  // TODO: Check display()==NotInitialized
+}
+
+TEST("Present invalid frame", "[Displaydriver]") {
+  // TODO: Check display()==InvalidArgument
+}
+
+TEST("Present valid frame", "[Displaydriver]") {
+  // TODO: Check display()==kOk
 }

@@ -4,10 +4,11 @@
  * Class to manage memory for a framebuffer.
  */
 #pragma once
-#include <FramebufferView.hpp>
-#include <MutableFramebufferView.hpp>
 #include <cstdint>
-#include <framebuffer_config.hpp>
+
+#include "FramebufferView.hpp"
+#include "MutableFramebufferView.hpp"
+#include "framebuffer_config.hpp"
 
 namespace smartscale {
 
