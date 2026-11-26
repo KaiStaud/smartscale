@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Unit-Tests konfigurieren",
+      "type": "process",
+      "command": "cmake",
+      "args": ["-S", "tests/host", "-B", "build/host-tests", "-DCMAKE_BUILD_TYPE=Debug"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Unit-Tests bauen",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "build/host-tests", "--parallel"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Unit-Tests konfigurieren",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 #include "MutableFramebufferView.hpp"
 
+#include <algorithm>
 namespace smartscale {
 
 MutableFramebufferView::MutableFramebufferView(Row* data, int width, int height)
@@ -19,6 +20,15 @@ FramebufferError MutableFramebufferView::setPixel(int x, int y, bool value) {
   } else {
     byte &= static_cast<std::uint8_t>(~mask);
   }
+  return FramebufferError::kOk;
+}
+
+FramebufferError MutableFramebufferView::setRow(
+    int y, std::span<const std::uint8_t> row) {
+  if ((row.size_bytes() != STRIDE) || (y < 0) || (y >= height_)) {
+    return FramebufferError::kOutOfBounds;
+  }
+  std::ranges::copy(row, &pixels_[y][0]);
   return FramebufferError::kOk;
 }
 

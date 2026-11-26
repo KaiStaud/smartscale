@@ -12,7 +12,8 @@ FetchContent_MakeAvailable(Catch2)
 enable_testing()
 
 add_executable(framebuffer_test
-    framebuffer_test.cpp
+    framebuffer_view_test.cpp
+    fake_display_test.cpp
     ../../main/framebuffer/FramebufferView.cpp
     ../../main/framebuffer/MutableFramebufferView.cpp
     ../../main/display_drivers/FakeDisplay.cpp

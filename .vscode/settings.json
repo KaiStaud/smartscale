@@ -30,5 +30,13 @@
     "--background-index",
     "--query-driver=**",
     "--compile-commands-dir=/workspaces/smartscale/retrofit/build"
-  ]
+  ],
+  "[c]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "[cpp]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "xaver.clang-format"
+  }
 }

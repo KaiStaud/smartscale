@@ -14,20 +14,15 @@
   "args": ["arg1", "arg2"],
   "environment": [{ "name": "config", "value": "Debug" }],
   "cwd": "${workspaceFolder}"
-}
+},
 
     {
       "name": "Framebuffer-Test (Host)",
-      "type": "${file}",
+      "type": "gdb",
       "request": "launch",
       "program": "${workspaceFolder}/build/host-tests/framebuffer_test",
-      "cwd": "${workspaceFolder}",
-      "gdb": "/usr/bin/gdb",
-      "runOpenOCD": false,
-      "initialBreakpoint": "",
-      "target": {
-        "connectCommands": ["start"]
-      }
+      "stopOnEntry": false,
+      "preLaunchTask": "Unit-Tests bauen"
     }
   ]
 }

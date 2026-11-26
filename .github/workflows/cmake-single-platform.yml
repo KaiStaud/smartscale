@@ -24,6 +24,7 @@ jobs:
         esp_idf_version: v6.1.1
         target: esp32s3
         path: '.'
+        command: idf.py -B build/firmware -D SDKCONFIG=build/firmware/sdkconfig build
 
   host-tests:
     name: Host unit tests

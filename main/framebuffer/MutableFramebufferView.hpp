@@ -7,6 +7,7 @@
 #pragma once
 #include <cstdint>
 #include <optional>
+#include <span>
 
 #include "framebuffer_config.hpp"
 namespace smartscale {
@@ -32,17 +33,30 @@ class MutableFramebufferView {
   FramebufferError setPixel(int x, int y, bool value);
 
   /*
+   * @brief Set a packed row at y.
+   * @param y The row to write.
+   * @param y The y coordinate of the pixel to get.
+   * @return FramebufferError::outOfBounds if span is wider than Stride
+   or y zero or larger than display height.
+   No bytes are copied if span is invalid.
+   */
+
+  FramebufferError setRow(int y, std::span<const std::uint8_t> row);
+
+  /*
    * @brief Get the pixel at (x,y).
    * @param x The x coordinate of the pixel to get.
    * @param y The y coordinate of the pixel to get.
    * @return value The value of the pixel (true = black, false = white).
    */
+
   std::optional<bool> getPixel(int x, int y);
 
   /*
    * @brief Return a view of the framebuffer.
    * @return object of framebufferview
    */
+
   MutableFramebufferView view();
 
  private:
