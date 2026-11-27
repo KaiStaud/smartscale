@@ -5,8 +5,11 @@
 #include "driver/spi_master.h"
 #include "esp_err.h"
 #include "esp_log.h"
+#include "framebuffer/MutableFramebufferView.hpp"
 #include "framebuffer/framebuffer.hpp"
-
+extern "C" {
+#include "u8g2.h"
+}
 namespace {
 constexpr char kTag[] = "smartscale";
 constexpr spi_host_device_t kSpiHost = SPI2_HOST;
@@ -18,12 +21,10 @@ constexpr int kDisplayCsGpio = 8;  // Feather A5
 void drawTestPattern(smartscale::MutableFramebufferView framebuffer) {
   for (int y = 0; y < smartscale::FRAMEBUFFER_HEIGHT; ++y) {
     for (int x = 0; x < smartscale::FRAMEBUFFER_WIDTH; ++x) {
-      const bool border = x < 4 ||
-                          x >= smartscale::FRAMEBUFFER_WIDTH - 4 ||
-                          y < 4 ||
-                          y >= smartscale::FRAMEBUFFER_HEIGHT - 4;
-      const bool diagonal = x == y ||
-                            x == smartscale::FRAMEBUFFER_WIDTH - y - 1;
+      const bool border = x < 4 || x >= smartscale::FRAMEBUFFER_WIDTH - 4 ||
+                          y < 4 || y >= smartscale::FRAMEBUFFER_HEIGHT - 4;
+      const bool diagonal =
+          x == y || x == smartscale::FRAMEBUFFER_WIDTH - y - 1;
       const bool checkerboard = ((x / 16) + (y / 16)) % 2 == 0;
       framebuffer.setPixel(x, y, border || diagonal || checkerboard);
     }
@@ -66,9 +67,33 @@ extern "C" void app_main() {
 
   // The framebuffer occupies 400 / 8 * 240 = 12,000 bytes. Keep it out of
   // the limited app_main task stack.
+  /*
   static smartscale::Framebuffer framebuffer;
   drawTestPattern(framebuffer.view());
   const auto& completed_framebuffer = framebuffer;
+  if (display->present(completed_framebuffer.view()) !=
+      smartscale::DisplayError::kOk) {
+    ESP_LOGE(kTag, "Sharp display frame transfer failed");
+  }
+  */
+  u8g2_t u8g2_display{};  // u8g2 memory area
+  static smartscale::Framebuffer buf;
+  smartscale::MutableFramebufferView view = buf.view();
+  u8g2_SetupDisplay(&u8g2_display, u8x8_d_ls027b7dh01_400x240, u8x8_cad_001,
+                    u8x8_dummy_cb, u8x8_dummy_cb);
+  u8g2_SetupBuffer(&u8g2_display, view.getFrameBufferStart(), 240 / 8,
+                   u8g2_ll_hvline_horizontal_right_lsb, U8G2_R0);
+  u8g2_ClearBuffer(&u8g2_display);
+  // u8g2_SetBufferPtr();
+  //   u8g2_GetBufferPtr();
+  //   u8g2_GetBufferSize();
+  u8g2_DrawPixel(&u8g2_display, 150, 150);
+  u8g2_DrawPixel(&u8g2_display, 399, 0);
+  u8g2_DrawPixel(&u8g2_display, 0, 239);
+  u8g2_DrawPixel(&u8g2_display, 399, 239);
+  u8g2_DrawBox(&u8g2_display, 100, 100, 40, 40);
+
+  const auto& completed_framebuffer = buf;
   if (display->present(completed_framebuffer.view()) !=
       smartscale::DisplayError::kOk) {
     ESP_LOGE(kTag, "Sharp display frame transfer failed");

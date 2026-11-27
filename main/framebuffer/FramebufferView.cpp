@@ -8,7 +8,8 @@ std::optional<bool> FramebufferView::get_pixel(const int x, const int y) const {
     return std::nullopt;
   }
 
-  auto& byte = pixels_[y][x / 8];
+  // Each row contains 50 bytes. Eight bits are combined into one byte
+  auto& byte = pixels_[x / 8 + y * STRIDE];
   const int bit = 7 - (x % 8);
   const auto mask = static_cast<std::uint8_t>(1u << bit);
 
@@ -25,6 +26,9 @@ std::span<const std::uint8_t> FramebufferView::row(int y) const {
   if ((y < 0) || (y >= height_)) {
     return {};
   }
-  return std::span(pixels_[y]);
+
+  // Copy the next bytes [y*50] bytes from pixels_ into a span and return it
+  const auto stride = stride_bytes();
+  return std::span<const std::uint8_t>{pixels_ + y * stride, stride};
 }
 }  // namespace smartscale

@@ -3,7 +3,8 @@
 #include <algorithm>
 namespace smartscale {
 
-MutableFramebufferView::MutableFramebufferView(Row* data, int width, int height)
+MutableFramebufferView::MutableFramebufferView(uint8_t* data, int width,
+                                               int height)
     : pixels_(data), width_(width), height_(height) {}
 
 FramebufferError MutableFramebufferView::setPixel(int x, int y, bool value) {
@@ -11,7 +12,7 @@ FramebufferError MutableFramebufferView::setPixel(int x, int y, bool value) {
     return FramebufferError::kOutOfBounds;
   }
 
-  auto& byte = pixels_[y][x / 8];
+  auto& byte = pixels_[x / 8 + y * STRIDE];
   const int bit = 7 - (x % 8);
   const auto mask = static_cast<std::uint8_t>(1u << bit);
 
@@ -28,7 +29,7 @@ FramebufferError MutableFramebufferView::setRow(
   if ((row.size_bytes() != STRIDE) || (y < 0) || (y >= height_)) {
     return FramebufferError::kOutOfBounds;
   }
-  std::ranges::copy(row, &pixels_[y][0]);
+  std::ranges::copy(row, pixels_ + y * STRIDE);
   return FramebufferError::kOk;
 }
 
@@ -37,10 +38,13 @@ std::optional<bool> MutableFramebufferView::getPixel(int x, int y) {
     return std::nullopt;
   }
 
-  auto& byte = pixels_[y][x / 8];
+  auto& byte = pixels_[x / 8 + y * STRIDE];
   const int bit = 7 - (x % 8);
   const auto mask = static_cast<std::uint8_t>(1u << bit);
 
   return byte & mask;
 }
+
+uint8_t* MutableFramebufferView::getFrameBufferStart() { return pixels_; };
+
 }  // namespace smartscale

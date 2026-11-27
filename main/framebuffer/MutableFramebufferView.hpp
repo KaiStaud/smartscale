@@ -11,7 +11,6 @@
 
 #include "framebuffer_config.hpp"
 namespace smartscale {
-using Row = std::uint8_t[STRIDE];
 
 enum class FramebufferError {
   kOk = 0,
@@ -20,7 +19,7 @@ enum class FramebufferError {
 
 class MutableFramebufferView {
  public:
-  MutableFramebufferView(Row* data, int width, int height);
+  MutableFramebufferView(uint8_t* data, int width, int height);
 
   /*
    * @brief Set the pixel at (x,y) to the given value.
@@ -59,9 +58,14 @@ class MutableFramebufferView {
 
   MutableFramebufferView view();
 
+  /**
+   * @ brief: Pointer to the first byte
+   **/
+  uint8_t* getFrameBufferStart();
+
  private:
-  Row* pixels_;  // Pointers to the each row
-  int width_;    // in pixels (only for validation)
-  int height_;   // in pixels (only for validation)
+  uint8_t* pixels_;  // Pointers to the each row
+  int width_;        // in pixels (only for validation)
+  int height_;       // in pixels (only for validation)
 };
 }  // namespace smartscale

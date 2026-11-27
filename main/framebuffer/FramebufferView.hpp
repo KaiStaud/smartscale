@@ -48,14 +48,13 @@ class FramebufferView {
 
  private:
   friend class Framebuffer;  // Allow Framebuffer to use the constructor
-  using Row = std::uint8_t[STRIDE];
 
-  explicit FramebufferView(const Row* data, int width, int height)
+  explicit FramebufferView(const uint8_t* data, int width, int height)
       : pixels_(data), width_(width), height_(height) {}
 
-  const Row* pixels_;  // Pointers to the each row
-  const int width_;    // Width of display (in pixel)
-  const int height_;   // height of display (in pixel)
+  const uint8_t* pixels_;  // Pointers to the each row
+  const int width_;        // Width of display (in pixel)
+  const int height_;       // height of display (in pixel)
 };
 
 }  // namespace smartscale
