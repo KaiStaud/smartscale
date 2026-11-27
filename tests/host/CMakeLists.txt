@@ -14,6 +14,8 @@ enable_testing()
 add_executable(framebuffer_test
     framebuffer_view_test.cpp
     fake_display_test.cpp
+    sharp_protocol_encoder_test.cpp
+    ../../main/display_drivers/SharpProtocolEncoder.cpp
     ../../main/framebuffer/FramebufferView.cpp
     ../../main/framebuffer/MutableFramebufferView.cpp
     ../../main/display_drivers/FakeDisplay.cpp

@@ -47,7 +47,7 @@ class FakeDisplay : public smartscale::IDisplay {
   DisplayError writeFrame(std::ostream& out) const;
 
   Framebuffer framebuffer_;
-  override bool is_initialized_ = false;
+  bool is_initialized_ = false;
   bool frame_saved_ = false;
 };
 }  // namespace smartscale::display_drivers

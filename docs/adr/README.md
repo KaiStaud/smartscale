@@ -13,12 +13,12 @@ Framebuffer, festen Bitmap-Fonts und selbst implementierter Graphics Library.
 | [0001](0001-application-owned-framebuffer.md) | Anwendungseigener 1-Bit-Framebuffer | Angenommen als Architekturgrundlage |
 | [0002](0002-display-and-graphics-boundaries.md) | Graphics, IDisplay und Sharp-Treiber | Angenommen; C++-API noch Entwurf |
 | [0003](0003-testable-sharp-protocol.md) | Testbarer Protokollencoder und Transportgrenze | Angenommen; Modellkodierung offen |
-| [0004](0004-vcom-and-sleep.md) | VCOM und Sleep | Offen; Anforderungen dokumentiert |
+| [0004](0004-vcom-and-sleep.md) | VCOM und Sleep | VCOM im Wachbetrieb implementiert; Sleep und Hardwarefreigabe offen |
 
 „Angenommen“ bezeichnet die durch den aktuellen Auftrag zu dokumentierende
 Softwarearchitektur. Es bedeutet weder implementiert noch auf Hardware
 validiert. Vorschläge für Signaturen und zukünftige Verzeichnisse sind als
-solche gekennzeichnet. Für VCOM ist ausdrücklich keine Lösung beschlossen.
+solche gekennzeichnet. Für VCOM im Sleep ist keine Lösung beschlossen.
 
 ## Quellen und Grenzen
 

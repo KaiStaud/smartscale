@@ -17,19 +17,37 @@
     "debug": {
       "statusBarVisibility": "inherit",
       "inheritDefault": "hidden"
-    }
+    },
+  },
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.generator": "Ninja",
+  "cmake.configureArgs": [
+    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+  ],
+  "cmake.buildArgs": [
+    "-j8"
+  ],
+  "cmake.buildToolArgs": [
+    "-j8"
+  ],
+  "cmake.debugConfig": {
+    "name": "Debug",   
   },
   "idf.currentSetup": "/home/vscode/.espressif/v6.1.1/esp-idf",
   "idf.flashType": "UART",
   "idf.openOcdConfigs": [
     "board/esp32s3-builtin.cfg"
   ],
-  "idf.customExtraVars": {},
+  "idf.port": "/dev/ttyACM0",
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32s3"
+  },
   "clangd.path": "/home/vscode/.espressif/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd",
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=/workspaces/smartscale/retrofit/build"
+    "--compile-commands-dir=/workspaces/project-name/retrofit/build"
   ],
   "[c]": {
     "editor.formatOnSave": true,

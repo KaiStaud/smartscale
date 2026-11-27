@@ -1,15 +1,16 @@
 # ADR-0004: VCOM-Strategie und Verhalten im Sleep
 
 - Datum: 2026-11-18
-- Status: Offen – keine Hardwarelösung beschlossen
+- Status: VCOM im Wachbetrieb implementiert. Sleep und Hardwarefreigabe offen.
 - Herkunft: [Quellenübersicht](README.md), jüngster Display-Entwurf
 
 ## Kontext
 
 Der bisherige Entwurf nennt VCOM als kritische modellabhängige Anforderung.
 Eine notwendige Umschaltung muss auch bei unverändertem Bild und den
-vorgesehenen Sleep-Zuständen gewährleistet sein. Das konkrete Display,
-seine Beschaltung und die geplanten Sleep-Modi sind noch nicht belegt.
+vorgesehenen Sleep-Zuständen gewährleistet sein. [ADR-0003](0003-testable-sharp-protocol.md)
+beschreibt das bestätigte Panel und die Schaltung mit serieller VCOM-Steuerung
+im Wachbetrieb. Die geforderten Sleep-Modi sind noch offen.
 
 ## Feststehende Architekturvorgabe
 
@@ -21,7 +22,7 @@ Diese Vorgabe entscheidet noch nicht, welche Hardware oder Software die
 Umschaltung ausführt. Ein periodischer Task allein ist kein Nachweis für
 Funktion im Sleep. Keine Frequenz oder zulässige Unterbrechungszeit annehmen.
 
-## Offene Alternativen
+## Offene Alternativen für Sleep
 
 - Externe Signalerzeugung über einen dafür vorgesehenen Displayeingang,
   soweit Modell und Beschaltung dies unterstützen.
@@ -30,7 +31,7 @@ Funktion im Sleep. Keine Frequenz oder zulässige Unterbrechungszeit annehmen.
 - Umschaltung über Display-Kommandos mit unabhängigem Zeitplan, sofern Modell
   und Energie-/Sleep-Anforderungen dies zulassen.
 
-Es ist keine dieser Alternativen ausgewählt. Auch Abschalten des Displays
+Für Sleep ist keine dieser Alternativen ausgewählt. Auch Abschalten des Displays
 im Sleep wäre eine neue Produkt- und Hardwareentscheidung samt definiertem
 Abschalt-/Wiederanlaufablauf, keine stillschweigende VCOM-Lösung.
 
@@ -38,9 +39,6 @@ Abschalt-/Wiederanlaufablauf, keine stillschweigende VCOM-Lösung.
 
 | Fehlender Nachweis | Zu klärender Inhalt |
 | --- | --- |
-| Display | Exakte Modellnummer, Datenblatt und Revision |
-| Aufbau | Nacktes Panel oder Breakout, Schaltungsrevision, VCOM-Modus und Anschlüsse |
-| Elektrik/Timing | Zulässige Pegel, Umschaltbedingungen und Grenzwerte laut Datenblatt |
 | Produktverhalten | Anzeigeinhalt und Versorgung während Idle, Light Sleep und Deep Sleep |
 | System | Tatsächlich geforderte Sleep-Modi und verfügbare Zeit-/Signalquellen |
 | Lebenszyklus | Start, Transferfehler, Sleep-Eintritt, Wakeup und Abschalten |
@@ -48,8 +46,9 @@ Abschalt-/Wiederanlaufablauf, keine stillschweigende VCOM-Lösung.
 
 ## Konsequenzen und Abschlusskriterium
 
-Hardwareunabhängige Verträge, Fakes und Graphics-Arbeit können fortgesetzt
-werden. VCOM-Implementierung und Hardwarefreigabe bleiben offen.
+Die Firmware hält VCOM im Wachbetrieb durch periodische Hold-Kommandos und
+fällige Umschaltungen in Bildupdates aktiv. Messungen beim unveränderten Bild
+und die VCOM-Strategie für Sleep bleiben offen.
 
 Ein Folge-ADR muss die gewählte Alternative mit Quellen, Schaltungsbezug,
 Timingbudget, Fehlerverhalten, Energieauswirkung und Messergebnissen begründen.
