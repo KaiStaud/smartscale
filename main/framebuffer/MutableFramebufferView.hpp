@@ -61,6 +61,30 @@ class MutableFramebufferView {
   /**
    * @ brief: Pointer to the first byte
    **/
+
+  /*
+   * @brief: Returns the width of the view (may not be equal of display size!)
+   * @return: width in pixels
+   */
+  int width() const;
+
+  /*
+   * @brief: Returns the height of the view (may not be equal of display size!)
+   * @return: height in pixels
+   */
+  int height() const;
+
+  /*
+   * @brief: Number of bytes in one row
+   * @return: width in bytes
+   */
+  std::size_t stride_bytes() const;
+
+  /*
+   * @brief: All bytes of one row
+   * @param: row number
+   * @return: span of rows bytes
+   */
   uint8_t* getFrameBufferStart();
 
  private:

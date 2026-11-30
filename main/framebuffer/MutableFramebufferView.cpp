@@ -45,6 +45,12 @@ std::optional<bool> MutableFramebufferView::getPixel(int x, int y) {
   return byte & mask;
 }
 
+int MutableFramebufferView::width() const { return width_; }
+
+int MutableFramebufferView::height() const { return height_; }
+
+std::size_t MutableFramebufferView::stride_bytes() const { return STRIDE; }
+
 uint8_t* MutableFramebufferView::getFrameBufferStart() { return pixels_; };
 
 }  // namespace smartscale
