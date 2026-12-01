@@ -49,7 +49,7 @@ int MutableFramebufferView::width() const { return width_; }
 
 int MutableFramebufferView::height() const { return height_; }
 
-std::size_t MutableFramebufferView::stride_bytes() const { return STRIDE; }
+std::size_t MutableFramebufferView::stride_bytes() const { return width_ / 8; }
 
 uint8_t* MutableFramebufferView::getFrameBufferStart() { return pixels_; };
 

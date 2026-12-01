@@ -20,7 +20,7 @@ int FramebufferView::width() const { return width_; }
 
 int FramebufferView::height() const { return height_; }
 
-std::size_t FramebufferView::stride_bytes() const { return STRIDE; }
+std::size_t FramebufferView::stride_bytes() const { return width_ / 8; }
 
 std::span<const std::uint8_t> FramebufferView::row(int y) const {
   if ((y < 0) || (y >= height_)) {
