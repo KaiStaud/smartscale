@@ -10,7 +10,6 @@ if(NOT CMAKE_SCRIPT_MODE_FILE)
         u8g2
         GIT_REPOSITORY https://github.com/olikraus/u8g2.git
         GIT_TAG        8d8be1800732fecaa37c0dd02774396ae18c4ec8
-        GIT_SHALLOW    TRUE
     )
 
     # Only populate the source tree. Do not add u8g2's own CMake project:
@@ -18,7 +17,7 @@ if(NOT CMAKE_SCRIPT_MODE_FILE)
     # component target.
     FetchContent_GetProperties(u8g2)
     if(NOT u8g2_POPULATED)
-        FetchContent_Populate(u8g2)
+        FetchContent_MakeAvailable(u8g2)
     endif()
     file(GLOB U8G2_SOURCES CONFIGURE_DEPENDS
          "${u8g2_SOURCE_DIR}/csrc/*.c")
@@ -31,6 +30,7 @@ idf_component_register(
          "framebuffer/MutableFramebufferView.cpp"
          "display_drivers/SharpProtocolEncoder.cpp"
          "display_drivers/SharpMemoryLcd.cpp"
+         "graphics/U8g2Context.cpp"
          ${U8G2_SOURCES}
     INCLUDE_DIRS ${U8G2_INCLUDE_DIRS}
     REQUIRES esp_driver_spi esp_timer

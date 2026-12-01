@@ -3,7 +3,7 @@
 Dokumentiert am 2026-11-18 auf Grundlage des aktuellen Auftrags und des
 gelesenen Gesprächs [Smartscale mit ChatGPT entwickeln](chatgpt-conversation://6af9ef30-3bd4-83ed-a7c6-4480ae820e4b).
 Maßgeblich ist der jüngste Architekturentwurf mit vollständigem 1-Bit-
-Framebuffer, festen Bitmap-Fonts und selbst implementierter Graphics Library.
+Framebuffer. Es wird u8g2 als Grafik-Bibliothek verwendet. Die Applikation nutzt ausschließlich u8g2 eigenen draw-Methoden.
 Ältere Vorschläge im Gespräch gelten nicht automatisch als Entscheidung.
 
 ## Entscheidungsstand
@@ -14,6 +14,8 @@ Framebuffer, festen Bitmap-Fonts und selbst implementierter Graphics Library.
 | [0002](0002-display-and-graphics-boundaries.md) | Graphics, IDisplay und Sharp-Treiber | Angenommen; C++-API noch Entwurf |
 | [0003](0003-testable-sharp-protocol.md) | Testbarer Protokollencoder und Transportgrenze | Angenommen; Modellkodierung offen |
 | [0004](0004-vcom-and-sleep.md) | VCOM und Sleep | VCOM im Wachbetrieb implementiert; Sleep und Hardwarefreigabe offen |
+| [0005](0004-u8g2.md) | Integration von u8g2 Grafikbibliothek | Implementiert und auf Hardware getestet |
+
 
 „Angenommen“ bezeichnet die durch den aktuellen Auftrag zu dokumentierende
 Softwarearchitektur. Es bedeutet weder implementiert noch auf Hardware

@@ -1,3 +1,5 @@
+#pragma once
+
 #include <u8g2.h>
 
 #include "../framebuffer/MutableFramebufferView.hpp"
@@ -58,6 +60,6 @@ class U8g2Context {
   u8g2_t* context() noexcept;
 
  private:
-  u8g2_t u8g2_display;  ///< owned u8g2 context for drawing operation
+  u8g2_t u8g2_display{};  ///< owned u8g2 context for drawing operation
 };
 }  // namespace smartscale::graphics

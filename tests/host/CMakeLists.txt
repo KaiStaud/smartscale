@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(smartscale_host_tests LANGUAGES CXX)
+project(smartscale_host_tests LANGUAGES C CXX)
 
 include(FetchContent)
 
@@ -9,21 +9,37 @@ FetchContent_Declare(
     GIT_TAG v3.8.1
 )
 FetchContent_MakeAvailable(Catch2)
+
+FetchContent_Declare(
+    u8g2
+    GIT_REPOSITORY https://github.com/olikraus/u8g2.git
+    GIT_TAG        8d8be1800732fecaa37c0dd02774396ae18c4ec8
+    SOURCE_SUBDIR csrc
+)
+FetchContent_MakeAvailable(u8g2)
+
+file(GLOB U8G2_SOURCES CONFIGURE_DEPENDS PUBLIC "${u8g2_SOURCE_DIR}/csrc/*.c")
+add_library(u8g2_host STATIC ${U8G2_SOURCES})
+target_compile_definitions(u8g2_host PUBLIC U8G2_16BIT)
+target_include_directories(u8g2_host PUBLIC ${u8g2_SOURCE_DIR}/csrc)
+
 enable_testing()
 
 add_executable(framebuffer_test
     framebuffer_view_test.cpp
     fake_display_test.cpp
     sharp_protocol_encoder_test.cpp
+    u8g2_test.cpp
     ../../main/display_drivers/SharpProtocolEncoder.cpp
     ../../main/framebuffer/FramebufferView.cpp
     ../../main/framebuffer/MutableFramebufferView.cpp
     ../../main/display_drivers/FakeDisplay.cpp
+    ../../main/graphics/U8g2Context.cpp
 )
 target_include_directories(framebuffer_test PRIVATE ../../main)
 target_compile_features(framebuffer_test PRIVATE cxx_std_20)
 
-target_link_libraries(framebuffer_test PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(framebuffer_test PRIVATE Catch2::Catch2WithMain u8g2_host)
 
 list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
 include(Catch)

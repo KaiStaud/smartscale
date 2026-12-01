@@ -4,6 +4,7 @@
  * Class to manage memory for a framebuffer.
  */
 #pragma once
+#include <array>
 #include <cstdint>
 
 #include "FramebufferView.hpp"
