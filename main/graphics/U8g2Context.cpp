@@ -1,6 +1,8 @@
 #include "U8g2Context.hpp"
 
 #include <assert.h>
+
+#include "framebuffer/framebuffer_config.hpp"
 namespace smartscale::graphics {
 /**
  * @brief Initializes the U8g2 context and binds the framebuffer.

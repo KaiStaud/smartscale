@@ -8,8 +8,6 @@
 #include <cstdint>
 #include <optional>
 #include <span>
-
-#include "framebuffer_config.hpp"
 namespace smartscale {
 
 enum class FramebufferError {
@@ -91,5 +89,6 @@ class MutableFramebufferView {
   uint8_t* pixels_;  // Pointers to the each row
   int width_;        // in pixels (only for validation)
   int height_;       // in pixels (only for validation)
+  int stride_;
 };
 }  // namespace smartscale

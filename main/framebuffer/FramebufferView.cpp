@@ -1,6 +1,4 @@
 #include "FramebufferView.hpp"
-
-#include "framebuffer_config.hpp"
 namespace smartscale {
 // ToDO/Refactor: Remove get_pixel from MutableFramebufferView?
 std::optional<bool> FramebufferView::get_pixel(const int x, const int y) const {
@@ -9,7 +7,7 @@ std::optional<bool> FramebufferView::get_pixel(const int x, const int y) const {
   }
 
   // Each row contains 50 bytes. Eight bits are combined into one byte
-  auto& byte = pixels_[x / 8 + y * STRIDE];
+  auto& byte = pixels_[x / 8 + y * stride_bytes()];
   const int bit = 7 - (x % 8);
   const auto mask = static_cast<std::uint8_t>(1u << bit);
 
