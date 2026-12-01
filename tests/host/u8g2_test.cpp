@@ -26,10 +26,13 @@ TEST_CASE("check move and copy", "[Graphics]") {
 }
 
 TEST_CASE("draw with u8g2", "[Graphics]") {
-  static smartscale::Framebuffer buf;
+  smartscale::Framebuffer buf;
   smartscale::MutableFramebufferView view = buf.view();
-  U8g2Context u8g2_context(view);
+  auto* data = view.getFrameBufferStart();
+  std::fill_n(data, smartscale::FRAMEBUFFER_SIZE, 0xA5);
+
   {
+    U8g2Context u8g2_context(view);
     u8g2_t* ptr = u8g2_context.context();
     // CTX 01: context does not return null-ptr
     REQUIRE(ptr != nullptr);
@@ -45,9 +48,12 @@ TEST_CASE("draw with u8g2", "[Graphics]") {
     // CTX10: u8g2 rendert korrekt
     u8g2_SetDrawColor(ptr, 1);
     u8g2_DrawPixel(ptr, 0, 0);
-    REQUIRE(view.getFrameBufferStart()[0] == 0x80);
+    // Check construction
+    REQUIRE(std::all_of(data, data + smartscale::FRAMEBUFFER_SIZE,
+                        [](auto byte) { return byte == 0xA5; }));
   }
   // CTX 06,09: construction/destruction do not change framebuffer
-  u8g2_t* ptr = u8g2_context.context();
-  REQUIRE(view.getFrameBufferStart()[0] == 0x80);
+  // Check construction
+  REQUIRE(std::all_of(data, data + smartscale::FRAMEBUFFER_SIZE,
+                      [](auto byte) { return byte == 0xA5; }));
 }

@@ -5,9 +5,8 @@
 - Herkunft: [Quellenübersicht](README.md), jüngster Display-Entwurf
 
 ## Kontext
-
-Der Nutzer entwickelt die Graphics Library selbst. Der erste Sharp-Treiber
-kann separat delegiert und später ersetzt werden. UI und Graphics sollen
+Als Grafikbibliothek wird u8g2 verwendet.
+Der erste Sharp-Treiber kann separat delegiert und später ersetzt werden. UI und Graphics sollen
 weder ESP-IDF-Header noch Sharp-spezifische Operationen benötigen.
 
 ## Entscheidung

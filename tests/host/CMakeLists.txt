@@ -18,7 +18,9 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(u8g2)
 
-file(GLOB U8G2_SOURCES CONFIGURE_DEPENDS PUBLIC "${u8g2_SOURCE_DIR}/csrc/*.c")
+file(GLOB U8G2_SOURCES CONFIGURE_DEPENDS
+    "${u8g2_SOURCE_DIR}/csrc/*.c"
+)
 add_library(u8g2_host STATIC ${U8G2_SOURCES})
 target_compile_definitions(u8g2_host PUBLIC U8G2_16BIT)
 target_include_directories(u8g2_host PUBLIC ${u8g2_SOURCE_DIR}/csrc)

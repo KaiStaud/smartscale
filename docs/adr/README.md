@@ -14,7 +14,7 @@ Framebuffer. Es wird u8g2 als Grafik-Bibliothek verwendet. Die Applikation nutzt
 | [0002](0002-display-and-graphics-boundaries.md) | Graphics, IDisplay und Sharp-Treiber | Angenommen; C++-API noch Entwurf |
 | [0003](0003-testable-sharp-protocol.md) | Testbarer Protokollencoder und Transportgrenze | Angenommen; Modellkodierung offen |
 | [0004](0004-vcom-and-sleep.md) | VCOM und Sleep | VCOM im Wachbetrieb implementiert; Sleep und Hardwarefreigabe offen |
-| [0005](0004-u8g2.md) | Integration von u8g2 Grafikbibliothek | Implementiert und auf Hardware getestet |
+| [0005](0005-u8g2.md) | Integration von u8g2 Grafikbibliothek | Implementiert und auf Hardware getestet |
 
 
 „Angenommen“ bezeichnet die durch den aktuellen Auftrag zu dokumentierende

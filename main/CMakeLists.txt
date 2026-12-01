@@ -17,7 +17,7 @@ if(NOT CMAKE_SCRIPT_MODE_FILE)
     # component target.
     FetchContent_GetProperties(u8g2)
     if(NOT u8g2_POPULATED)
-        FetchContent_MakeAvailable(u8g2)
+        FetchContent_Populate(u8g2)
     endif()
     file(GLOB U8G2_SOURCES CONFIGURE_DEPENDS
          "${u8g2_SOURCE_DIR}/csrc/*.c")
