@@ -4,7 +4,7 @@
 #include "display_drivers/SharpProtocolEncoder.hpp"
 #include "esp_err.h"
 #include "esp_log.h"
-#include "framebuffer/MutableFramebufferView.hpp"
+#include "framebuffer/GenericFramebufferView.hpp"
 #include "framebuffer/framebuffer.hpp"
 #include "graphics/U8g2Context.hpp"
 

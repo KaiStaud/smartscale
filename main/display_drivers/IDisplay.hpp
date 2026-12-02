@@ -5,7 +5,7 @@
  * Integration interface between a displaydriver and FramebufferView.
  */
 
-#include "framebuffer/FramebufferView.hpp"
+#include "framebuffer/GenericFramebufferView.hpp"
 namespace smartscale {
 /*
 Result of a display operation

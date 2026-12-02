@@ -26,8 +26,6 @@ endif()
 
 idf_component_register(
     SRCS "main.cpp"
-         "framebuffer/FramebufferView.cpp"
-         "framebuffer/MutableFramebufferView.cpp"
          "display_drivers/SharpProtocolEncoder.cpp"
          "display_drivers/SharpMemoryLcd.cpp"
          "graphics/U8g2Context.cpp"

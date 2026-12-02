@@ -66,7 +66,7 @@ DisplayError FakeDisplay::writeFrame(std::ostream& out) const {
   const auto const_view = framebuffer_.view();
   for (auto y = 0; y < const_view.height(); y++) {
     for (auto x = 0; x < const_view.width(); x++) {
-      auto is_set = const_view.get_pixel(x, y).value();
+      auto is_set = const_view.getPixel(x, y).value();
       const char pixel_char = is_set ? '#' : '.';
       if (!out.put(pixel_char)) {
         return DisplayError::kTransportError;

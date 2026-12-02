@@ -2,7 +2,7 @@
 
 #include <u8g2.h>
 
-#include "../framebuffer/MutableFramebufferView.hpp"
+#include "../framebuffer/GenericFramebufferView.hpp"
 
 namespace smartscale::graphics {
 /**

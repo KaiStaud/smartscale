@@ -2,7 +2,7 @@
 #include <ostream>
 
 #include "IDisplay.hpp"
-#include "framebuffer/FramebufferView.hpp"
+#include "framebuffer/GenericFramebufferView.hpp"
 #include "framebuffer/framebuffer.hpp"
 
 namespace smartscale::display_drivers {

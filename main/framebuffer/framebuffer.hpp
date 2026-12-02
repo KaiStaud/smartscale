@@ -7,8 +7,7 @@
 #include <array>
 #include <cstdint>
 
-#include "FramebufferView.hpp"
-#include "MutableFramebufferView.hpp"
+#include "GenericFramebufferView.hpp"
 #include "framebuffer_config.hpp"
 
 namespace smartscale {

@@ -8,6 +8,7 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_rom_sys.h"
+#include "framebuffer/framebuffer_config.hpp"
 #include "freertos/FreeRTOS.h"
 
 namespace smartscale::display_drivers {
@@ -20,8 +21,8 @@ constexpr int kClockHz = 1'000'000;
 constexpr std::size_t kDmaBytes =
     (SharpProtocolEncoder::kFrameBytes + 3) & ~std::size_t{3};
 
-static_assert(FRAMEBUFFER_WIDTH == SharpProtocolEncoder::kWidth);
-static_assert(FRAMEBUFFER_HEIGHT == SharpProtocolEncoder::kHeight);
+static_assert(smartscale::FRAMEBUFFER_WIDTH == SharpProtocolEncoder::kWidth);
+static_assert(smartscale::FRAMEBUFFER_HEIGHT == SharpProtocolEncoder::kHeight);
 }  // namespace
 
 SharpMemoryLcd::SharpMemoryLcd(spi_host_device_t host, int chip_select_gpio)

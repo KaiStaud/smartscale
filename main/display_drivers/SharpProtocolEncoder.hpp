@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <span>
 
-#include "framebuffer/FramebufferView.hpp"
+#include "framebuffer/GenericFramebufferView.hpp"
 
 namespace smartscale::display_drivers {
 
