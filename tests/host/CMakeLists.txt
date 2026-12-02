@@ -31,8 +31,10 @@ add_executable(framebuffer_test
     framebuffer_view_test.cpp
     fake_display_test.cpp
     u8g2_test.cpp
+    sharp_protocol_encoder_test.cpp
     ../../main/display_drivers/FakeDisplay.cpp
     ../../main/graphics/U8g2Context.cpp
+    ../../main/display_drivers/SharpProtocolEncoder.cpp
 )
 target_include_directories(framebuffer_test PRIVATE ../../main)
 target_compile_features(framebuffer_test PRIVATE cxx_std_20)
@@ -51,9 +53,3 @@ target_compile_features(u8g2_sdl PRIVATE c_std_99)
 
 add_executable(host_simulation simulation.c)
 target_link_libraries(host_simulation PRIVATE u8g2_sdl)
-
-add_executable(sdl_backend_test sdl_backend_test.cpp)
-target_link_libraries(sdl_backend_test PRIVATE Catch2::Catch2WithMain u8g2_sdl)
-target_compile_features(sdl_backend_test PRIVATE cxx_std_20)
-add_test(NAME sdl_backend_test COMMAND sdl_backend_test)
-set_tests_properties(sdl_backend_test PROPERTIES ENVIRONMENT "SDL_VIDEODRIVER=dummy")

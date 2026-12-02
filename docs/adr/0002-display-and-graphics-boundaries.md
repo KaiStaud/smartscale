@@ -6,6 +6,8 @@
 
 ## Kontext
 Als Grafikbibliothek wird u8g2 verwendet.
+Die Entscheidung zur Integration der Grafikbibliothek
+wird in [ADR-0005](0005-u8g2.md) konkretisiert.
 Der erste Sharp-Treiber kann separat delegiert und später ersetzt werden. UI und Graphics sollen
 weder ESP-IDF-Header noch Sharp-spezifische Operationen benötigen.
 
