@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.18)
 project(smartscale_host_tests LANGUAGES C CXX)
 
 include(FetchContent)
@@ -10,20 +10,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
-FetchContent_Declare(
-    u8g2
-    GIT_REPOSITORY https://github.com/olikraus/u8g2.git
-    GIT_TAG        8d8be1800732fecaa37c0dd02774396ae18c4ec8
-    SOURCE_SUBDIR csrc
-)
-FetchContent_MakeAvailable(u8g2)
-
-file(GLOB U8G2_SOURCES CONFIGURE_DEPENDS
-    "${u8g2_SOURCE_DIR}/csrc/*.c"
-)
+include("${CMAKE_CURRENT_LIST_DIR}/../../scripts/u8g2.cmake")
 add_library(u8g2_host STATIC ${U8G2_SOURCES})
-target_compile_definitions(u8g2_host PUBLIC U8G2_16BIT)
-target_include_directories(u8g2_host PUBLIC ${u8g2_SOURCE_DIR}/csrc)
+target_compile_definitions(u8g2_host PUBLIC ${U8G2_COMPILE_DEFINITIONS})
+target_include_directories(u8g2_host PUBLIC ${U8G2_INCLUDE_DIRS})
 
 enable_testing()
 
