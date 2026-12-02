@@ -7,7 +7,6 @@
 #include "framebuffer/framebuffer.hpp"
 #include "framebuffer/framebuffer_config.hpp"
 #include "graphics/U8g2Context.hpp"
-
 extern "C" {
 #include <u8g2.h>
 }
